@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parking History - Smart Campus Parking</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="history" data-title="Parking History">
+<main class="page">
+  <div class="page-header">
+    <div><h1>Parking History</h1><p>Every entry and exit, newest first.</p></div>
+    <button type="button" class="btn btn-ghost" id="export-btn">Export CSV</button>
+  </div>
+  <section class="panel">
+    <div class="toolbar">
+      <input id="search" class="input search" type="search" placeholder="Search vehicle, owner or slot" aria-label="Search history">
+      <select id="filter-status" class="select" aria-label="Filter by status"><option value="">All statuses</option><option value="ACTIVE">Parked now</option><option value="COMPLETED">Completed</option></select>
+      <select id="filter-type" class="select" aria-label="Filter by vehicle type"><option value="">All vehicle types</option><option value="CAR">Car</option><option value="BIKE">Bike</option><option value="ELECTRIC_CAR">Electric Car</option></select>
+      <label class="muted" for="filter-from">From</label><input id="filter-from" class="input" type="date">
+      <label class="muted" for="filter-to">To</label><input id="filter-to" class="input" type="date">
+      <button type="button" class="btn btn-ghost btn-sm" id="clear-btn">Clear</button>
+      <span class="spacer"></span><span id="count" class="muted"></span>
+    </div>
+    <div id="table"></div>
+  </section>
+</main>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/history.js"></script>
+</body>
+</html>

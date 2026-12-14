@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Management - Smart Campus Parking</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="staff" data-title="Staff Management">
+<main class="page">
+  <div class="page-header">
+    <div><h1>Staff Management</h1><p>Add, search and maintain staff records.</p></div>
+    <button type="button" class="btn btn-primary" id="add-btn">+ Add Staff member</button>
+  </div>
+  <section class="panel">
+    <div class="toolbar">
+      <input id="search" class="input search" type="search" placeholder="Search by name, employee id or department" aria-label="Search staff">
+      <span class="spacer"></span><span id="count" class="muted"></span>
+    </div>
+    <div id="table"></div>
+  </section>
+</main>
+<dialog id="form-dialog" class="modal">
+  <form id="form" novalidate>
+    <div class="modal-head"><h3 id="dialog-title">Add Staff member</h3><button type="button" class="modal-close" data-close aria-label="Close">&times;</button></div>
+    <div class="modal-body">
+      <div class="form-error hidden" role="alert"></div>
+      <section class="form-section">
+        <h4 class="form-section-title">Staff Details</h4>
+        <div class="field"><label for="f-name">Full name <span class="req">*</span></label>
+          <input id="f-name" name="name" class="input" required maxlength="100" autocomplete="off"><div class="field-error"></div></div>
+        <div class="field"><label for="f-code">Employee ID <span class="req">*</span></label>
+          <input id="f-code" name="code" class="input" required maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9_\-\/]{1,29}" data-message="Use 2-30 letters, digits, '-', '_' or '/'." autocomplete="off">
+          <div class="field-hint">Unique ID, e.g. EMP-2041.</div><div class="field-error"></div></div>
+        <div class="field"><label for="f-department">Department <span class="req">*</span></label>
+          <input id="f-department" name="department" class="input" required maxlength="100" autocomplete="off"><div class="field-error"></div></div>
+      </section>
+      <section class="form-section" id="vehicle-fields">
+        <h4 class="form-section-title">Vehicle Details</h4>
+        <div class="field"><label for="f-registration">Vehicle registration number <span class="req">*</span></label>
+          <input id="f-registration" name="registrationNo" class="input" required maxlength="20"
+            pattern="[A-Za-z0-9][A-Za-z0-9 \-]{1,18}[A-Za-z0-9]" data-message="Use 3-20 letters, digits, spaces or '-'."
+            autocomplete="off" autocapitalize="characters">
+          <div class="field-hint">Enter the number shown on the vehicle plate.</div><div class="field-error"></div></div>
+        <div class="field"><label for="f-vehicle-type">Vehicle type <span class="req">*</span></label>
+          <select id="f-vehicle-type" name="vehicleType" class="select" required>
+            <option value="">Select a vehicle type</option>
+            <option value="CAR">Car</option>
+            <option value="BIKE">Bike</option>
+            <option value="ELECTRIC_CAR">Electric Vehicle</option>
+          </select><div class="field-error"></div></div>
+      </section>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="submit" class="btn btn-primary" id="save-btn">Save</button></div>
+  </form>
+</dialog>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/people.js"></script>
+<script src="js/staff.js"></script>
+</body>
+</html>

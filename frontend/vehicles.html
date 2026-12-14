@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle Management - Smart Campus Parking</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="vehicles" data-title="Vehicle Management">
+<main class="page">
+  <div class="page-header">
+    <div><h1>Vehicle Management</h1><p>Register vehicles and keep owner details up to date.</p></div>
+    <button type="button" class="btn btn-primary" id="add-btn">+ Register Vehicle</button>
+  </div>
+  <section class="panel">
+    <div class="toolbar">
+      <input id="search" class="input search" type="search" placeholder="Search by vehicle number or owner" aria-label="Search vehicles">
+      <select id="filter-type" class="select" aria-label="Filter by category"><option value="">All categories</option><option value="CAR">Car</option><option value="BIKE">Bike</option><option value="ELECTRIC_CAR">Electric Car</option></select>
+      <select id="filter-owner" class="select" aria-label="Filter by owner type"><option value="">All owners</option><option value="STUDENT">Students</option><option value="STAFF">Staff</option></select>
+      <span class="spacer"></span><span id="count" class="muted"></span>
+    </div>
+    <div id="table"></div>
+  </section>
+</main>
+<dialog id="form-dialog" class="modal">
+  <form id="form" novalidate>
+    <div class="modal-head"><h3 id="dialog-title">Register vehicle</h3><button type="button" class="modal-close" data-close aria-label="Close">&times;</button></div>
+    <div class="modal-body">
+      <div class="form-error hidden" role="alert"></div>
+      <div class="field"><label for="f-reg">Registration number <span class="req">*</span></label>
+        <input id="f-reg" name="registrationNo" class="input" required maxlength="20" pattern="[A-Za-z0-9][A-Za-z0-9 \-]{1,18}[A-Za-z0-9]" data-message="Use 3-20 letters, digits, spaces or '-'." autocomplete="off" style="text-transform:uppercase">
+        <div class="field-hint" id="reg-hint">The registration number cannot be changed later.</div><div class="field-error"></div></div>
+      <div class="form-row">
+        <div class="field"><label for="f-owner-type">Owner type <span class="req">*</span></label>
+          <select id="f-owner-type" name="ownerType" class="select" required><option value="STUDENT">Student</option><option value="STAFF">Staff</option></select><div class="field-error"></div></div>
+        <div class="field"><label for="f-type">Vehicle category <span class="req">*</span></label>
+          <select id="f-type" name="vehicleType" class="select" required><option value="CAR">Car</option><option value="BIKE">Bike</option><option value="ELECTRIC_CAR">Electric Car</option></select><div class="field-error"></div></div>
+      </div>
+      <div class="field"><label for="f-owner">Owner <span class="req">*</span></label>
+        <select id="f-owner" name="ownerId" class="select" required></select>
+        <div class="field-hint" id="owner-hint"></div><div class="field-error"></div></div>
+      <div class="field"><label for="f-owner-name">Display name (optional)</label>
+        <input id="f-owner-name" name="ownerName" class="input" maxlength="100" autocomplete="off">
+        <div class="field-hint">Leave blank to use the owner's name.</div><div class="field-error"></div></div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="submit" class="btn btn-primary" id="save-btn">Save</button></div>
+  </form>
+</dialog>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/vehicles.js"></script>
+</body>
+</html>

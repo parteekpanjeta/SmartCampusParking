@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - Smart Campus Parking</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="login-page">
+  <section class="login-hero" aria-hidden="true">
+    <div class="brand-mark">P</div>
+    <h1>Smart Campus Parking</h1>
+    <p>One place to manage students, staff, vehicles and every parking slot on campus.</p>
+    <ul>
+      <li>Live slot availability and waiting list</li>
+      <li>Full entry and exit history</li>
+      <li>Occupancy reports and analytics</li>
+    </ul>
+  </section>
+  <section class="login-panel">
+    <div class="login-card">
+      <h2>Welcome back</h2>
+      <p class="lead">Sign in with your administrator account.</p>
+      <form id="login-form" novalidate>
+        <div class="form-error hidden" role="alert"></div>
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" class="input" required maxlength="50" autocomplete="username" autofocus>
+          <div class="field-error"></div>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" class="input" type="password" required maxlength="100" autocomplete="current-password">
+          <div class="field-error"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="login-btn">Sign in</button>
+      </form>
+    </div>
+  </section>
+</div>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

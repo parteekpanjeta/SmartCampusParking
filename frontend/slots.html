@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parking Slot Management - Smart Campus Parking</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="slots" data-title="Parking Slot Management">
+<main class="page">
+  <div class="page-header">
+    <div><h1>Parking Slot Management</h1><p>See which slots are free or taken, and add new slots.</p></div>
+    <button type="button" class="btn btn-primary" id="add-btn">+ Add Slot</button>
+  </div>
+  <div class="stat-grid" id="slot-stats"></div>
+  <section class="panel">
+    <div class="toolbar">
+      <select id="filter-status" class="select" aria-label="Filter by status"><option value="">All statuses</option><option value="AVAILABLE">Available</option><option value="OCCUPIED">Occupied</option></select>
+      <select id="filter-owner" class="select" aria-label="Filter by owner type"><option value="">All owners</option><option value="STUDENT">Student slots</option><option value="STAFF">Staff slots</option></select>
+      <select id="filter-type" class="select" aria-label="Filter by vehicle type"><option value="">All vehicle types</option><option value="CAR">Car</option><option value="BIKE">Bike</option><option value="ELECTRIC_CAR">Electric Car</option></select>
+      <span class="spacer"></span><span id="count" class="muted"></span>
+    </div>
+    <div class="panel-body" id="zones"></div>
+  </section>
+</main>
+<dialog id="form-dialog" class="modal">
+  <form id="form" novalidate>
+    <div class="modal-head"><h3>Add parking slot</h3><button type="button" class="modal-close" data-close aria-label="Close">&times;</button></div>
+    <div class="modal-body">
+      <div class="form-error hidden" role="alert"></div>
+      <div class="form-row">
+        <div class="field"><label for="f-number">Slot number <span class="req">*</span></label>
+          <input id="f-number" name="slotNumber" class="input" required maxlength="10" pattern="[A-Za-z0-9\-]{1,10}" data-message="Use up to 10 letters, digits or '-'." placeholder="e.g. A-21" autocomplete="off"><div class="field-error"></div></div>
+        <div class="field"><label for="f-zone">Zone <span class="req">*</span></label>
+          <input id="f-zone" name="zone" class="input" required maxlength="10" pattern="[A-Za-z0-9\-]{1,10}" data-message="Use up to 10 letters, digits or '-'." placeholder="e.g. A" autocomplete="off"><div class="field-error"></div></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="f-owner-type">Reserved for <span class="req">*</span></label>
+          <select id="f-owner-type" name="ownerType" class="select" required><option value="STUDENT">Students</option><option value="STAFF">Staff</option></select><div class="field-error"></div></div>
+        <div class="field"><label for="f-type">Vehicle type <span class="req">*</span></label>
+          <select id="f-type" name="vehicleType" class="select" required><option value="CAR">Car</option><option value="BIKE">Bike</option><option value="ELECTRIC_CAR">Electric Car</option></select><div class="field-error"></div></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="submit" class="btn btn-primary" id="save-btn">Add slot</button></div>
+  </form>
+</dialog>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/slots.js"></script>
+</body>
+</html>

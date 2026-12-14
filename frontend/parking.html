@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parking Allocation - Smart Campus Parking</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="parking" data-title="Parking Allocation">
+<main class="page">
+  <div class="page-header">
+    <div><h1>Parking Allocation</h1><p>Park and release vehicles. Allocation follows the campus parking rules.</p></div>
+  </div>
+  <div class="grid-2">
+    <section class="panel">
+      <div class="panel-head"><div><h3>Allocate a slot</h3><div class="sub">Enter a registered vehicle number</div></div></div>
+      <div class="panel-body">
+        <form id="allocate-form" novalidate>
+          <div class="field"><label for="allocate-reg">Vehicle number</label>
+            <input id="allocate-reg" class="input" list="vehicle-list" required maxlength="20" autocomplete="off" placeholder="Start typing a registration number" style="text-transform:uppercase">
+            <datalist id="vehicle-list"></datalist><div class="field-error"></div></div>
+          <button type="submit" class="btn btn-primary" id="allocate-btn">Allocate slot</button>
+        </form>
+        <div id="allocate-result"></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h3>Vehicle parking status</h3><div class="sub">Look up where a vehicle is parked</div></div></div>
+      <div class="panel-body">
+        <form id="status-form" novalidate>
+          <div class="field"><label for="status-reg">Vehicle number</label>
+            <input id="status-reg" class="input" list="vehicle-list" required maxlength="20" autocomplete="off" style="text-transform:uppercase"><div class="field-error"></div></div>
+          <button type="submit" class="btn btn-ghost" id="status-btn">Check status</button>
+        </form>
+        <div id="status-result"></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:18px">
+    <div class="panel-head"><div><h3>Currently parked</h3><div class="sub">Release a vehicle when it leaves</div></div><span id="active-count" class="muted"></span></div>
+    <div class="toolbar"><input id="active-search" class="input search" type="search" placeholder="Filter by vehicle, owner or slot" aria-label="Filter parked vehicles"></div>
+    <div id="active-table"></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h3>Waiting list</h3><div class="sub">Vehicles waiting for a free slot (first come, first served)</div></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="process-btn">Park next waiting vehicle</button></div>
+    <div id="waiting-table"></div>
+  </section>
+</main>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/parking.js"></script>
+</body>
+</html>

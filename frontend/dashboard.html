@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard - Smart Campus Parking</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard" data-title="Dashboard">
+<main class="page">
+  <div class="page-header">
+    <div><h1>Dashboard</h1><p>Live overview of campus parking. Refreshes automatically.</p></div>
+    <span class="muted" id="updated"></span>
+  </div>
+  <div class="banner error hidden" id="load-error" role="alert"></div>
+  <div class="stat-grid" id="stats"></div>
+  <div class="grid-2">
+    <section class="panel"><div class="panel-head"><div><h3>Parking occupancy</h3><div class="sub">Occupied vs available slots</div></div></div>
+      <div class="panel-body"><div id="occupancy-chart"></div></div></section>
+    <section class="panel"><div class="panel-head"><div><h3>Vehicle categories</h3><div class="sub">Registered vehicles by type</div></div></div>
+      <div class="panel-body"><div id="category-chart"></div></div></section>
+  </div>
+  <div class="grid-2">
+    <section class="panel"><div class="panel-head"><div><h3>Available parking</h3><div class="sub">Free slots by owner and vehicle type</div></div><span id="waiting" class="muted"></span></div>
+      <div class="panel-body"><div id="availability"></div></div></section>
+    <section class="panel"><div class="panel-head"><div><h3>Recent activity</h3><div class="sub">Latest entries and exits</div></div><a href="history.html">View all</a></div>
+      <div class="panel-body flush"><div id="activity"></div></div></section>
+  </div>
+</main>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
