@@ -26,7 +26,8 @@ import service.ThreadLifecycleDemo;
 import service.VehicleService;
 
 public class Main {
-
+//hello
+//how are you
     static Scanner sc = new Scanner(System.in);
 
     // true when MySQL is reachable; false = memory-only mode (nothing is saved).
